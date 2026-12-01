@@ -1,6 +1,6 @@
 import json, string
 
-from .search_utils import clense_data
+from .search_utils import clense_data, tokenizer
 
 table = str.maketrans("", "", string.punctuation)
 
@@ -13,22 +13,41 @@ def search_and_print_data(query):
   content = json.load(file)
 
  clean_query = clense_data(query)
- print(clean_query)
+
+ tokenized_query = tokenizer(clean_query)
+
+ print(f">> {tokenized_query}")
+
+ for query_token in tokenized_query:
  
- for movie in content["movies"]:
-     if clean_query in movie["title"].lower().translate(table):
-         results.append(movie)
+  for movie in content["movies"]:
+      
+     tokenized_title = movie["title"].lower().translate(table).split()
+
+     for title_token in tokenized_title:
+         if query_token in title_token:
+             results.append(movie["title"])
+             break    
 
  count = 0
 
- for result in results:
-     
-     count += 1
+ cleansed_results = set(results)
+ 
+ for result in cleansed_results:
 
-     if count == 6:
-         break
+     print(f"{count}: {result}")
 
-     print(f"{count}: {result["title"]}")
+
+
+       
+       # count += 1
+  
+       # if count == 6:
+       #     break
+       # 
+       # 
+def func_dos():
+    return "also worked"
          
      
 
