@@ -1,5 +1,8 @@
 import argparse
-from lib.search import search_and_print_data
+
+from .lib.search import search_and_print_data
+
+
 
 
 def main() -> None:

@@ -1,22 +1,11 @@
 import string
 
-table = str.maketrans("", "", string.punctuation)
+from nltk.stem import PorterStemmer
+
+stemmer = PorterStemmer()
+punctuation_table = str.maketrans("", "", string.punctuation)
 
 
-def clense_data(user_query):
-
-    return user_query.lower().translate(table)
-
-
-
-def tokenizer(input):
-    return input.split()
-    
-
-
-
-
-
-    
-
-    
+def tokenize(text, stop_words):
+    tokens = text.lower().translate(punctuation_table).split()
+    return [stemmer.stem(token) for token in tokens if token not in stop_words]

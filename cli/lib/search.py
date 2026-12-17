@@ -1,58 +1,34 @@
-import json, string
+from data.datasets import movies, stop_words
 
-from .search_utils import clense_data, tokenizer
+from .search_utils import tokenize
 
-table = str.maketrans("", "", string.punctuation)
+
+class InvertedIndex:
+
+    index = {}
+
+    docmap = {}
+
+    def add_document(self, doc_id, text):
+        output = tokenize(text)
 
 
 def search_and_print_data(query):
+    results = []
 
- results = []
+    query_tokens = tokenize(query, stop_words)
 
- with open ("./data/movies.json", "r") as file:
-  content = json.load(file)
+    for query_token in query_tokens:
+        for movie in movies:
+            title = movie["title"]
+            title_tokens = tokenize(title, stop_words)
 
- clean_query = clense_data(query)
+            for title_token in title_tokens:
+                if query_token in title_token:
+                    results.append(title)
+                    break
 
- tokenized_query = tokenizer(clean_query)
+    for index, title in enumerate(results):
+        print(f"{index}: {title}")
 
- print(f">> {tokenized_query}")
-
- for query_token in tokenized_query:
- 
-  for movie in content["movies"]:
-      
-     tokenized_title = movie["title"].lower().translate(table).split()
-
-     for title_token in tokenized_title:
-         if query_token in title_token:
-             results.append(movie["title"])
-             break    
-
- count = 0
-
- cleansed_results = set(results)
- 
- for result in cleansed_results:
-
-     print(f"{count}: {result}")
-
-
-
-       
-       # count += 1
-  
-       # if count == 6:
-       #     break
-       # 
-       # 
-def func_dos():
-    return "also worked"
-         
-     
-
-     
-     
-     
- 
 
